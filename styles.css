@@ -1,0 +1,219 @@
+:root {
+  --bg: #0f1521;
+  --panel: #1a2333;
+  --panel-soft: #223046;
+  --text: #f4f6fb;
+  --muted: #acb4c5;
+  --primary: #4f7ad9;
+  --danger: #d84545;
+  --pending: #8a93a6;
+  --approve: #23b26f;
+  --reject: #e05252;
+  --abstain: #ffc857;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #24324a, var(--bg));
+  color: var(--text);
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.2rem;
+}
+
+.topbar,
+.board-header,
+.operator-row,
+.actions,
+.grid-two {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.topbar,
+.board-header {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0.25rem 0;
+}
+
+.panel {
+  margin-top: 1rem;
+  background: color-mix(in srgb, var(--panel), #000 12%);
+  border: 1px solid #2f3d56;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.5rem 0;
+  color: var(--muted);
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  background: #111a2a;
+  border: 1px solid #394a67;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.6rem;
+}
+
+textarea {
+  width: 100%;
+}
+
+.btn {
+  border: 1px solid #3b4f73;
+  background: #19273d;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: #7598eb;
+}
+
+.btn-danger {
+  background: var(--danger);
+  border-color: #f07a7a;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: #2a3a56;
+}
+
+.grid-two {
+  flex-wrap: wrap;
+}
+
+.grid-two > label {
+  flex: 1;
+  min-width: 250px;
+}
+
+.operator-list,
+.board-list {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.operator-row {
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem;
+  border-radius: 8px;
+  background: var(--panel-soft);
+}
+
+.operator-row .name {
+  font-weight: 600;
+}
+
+.timer {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+
+.total-card {
+  background: #1b2a40;
+  border-radius: 10px;
+  padding: 0.8rem;
+  text-align: center;
+}
+
+.total-card strong {
+  display: block;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+}
+
+.board-item {
+  font-size: clamp(1.1rem, 2.4vw, 1.8rem);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  background: #1c2738;
+  border-radius: 8px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pending);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--pending), #fff 20%);
+}
+
+.pending { color: var(--pending); }
+.aprueba { color: var(--approve); }
+.rechazar { color: var(--reject); }
+.abstencion { color: var(--abstain); }
+
+.dot.pending { background: var(--pending); }
+.dot.aprueba { background: var(--approve); }
+.dot.rechazar { background: var(--reject); }
+.dot.abstencion { background: var(--abstain); }
+
+.closed-overlay {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .topbar,
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
