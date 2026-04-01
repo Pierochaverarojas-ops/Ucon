@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tablero Legislativo UCON</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">UCON · Sistema de votación</p>
+          <h1 id="mainTitle">Tablero Legislativo</h1>
+        </div>
+        <div class="topbar-actions" id="operatorHeaderActions">
+          <button id="openBoardBtn" class="btn btn-primary">Abrir tablero</button>
+          <button id="fullscreenBtn" class="btn">Pantalla completa</button>
+        </div>
+      </header>
+
+      <section id="operatorMode" class="panel">
+        <h2>Modo operador</h2>
+        <div class="grid-two">
+          <label>
+            Título de la votación
+            <input id="voteTitleInput" type="text" placeholder="Ej. Aprobación del acuerdo de organización UCON" />
+          </label>
+          <label>
+            Contraseña del congreso (opcional)
+            <input id="passwordInput" type="password" placeholder="Defina una contraseña para proteger cambios" />
+          </label>
+        </div>
+
+        <label>
+          Lista de nombres (uno por línea)
+          <textarea id="namesInput" rows="8" placeholder="Ana Pérez&#10;Luis Gómez&#10;María Rodríguez"></textarea>
+        </label>
+
+        <div class="actions">
+          <button id="loadRosterBtn" class="btn btn-primary">Cargar nómina</button>
+          <button id="resetVotesBtn" class="btn">Reiniciar votos</button>
+          <button id="closeVotingBtn" class="btn btn-danger">Cerrar votación</button>
+        </div>
+
+        <p id="statusBadge" class="badge">Estado: Abierta</p>
+
+        <section>
+          <h3>Votantes</h3>
+          <div id="operatorList" class="operator-list"></div>
+        </section>
+      </section>
+
+      <section id="boardMode" class="panel">
+        <h2>Modo tablero</h2>
+        <div class="board-header">
+          <h3 id="boardTitle">Sin votación activa</h3>
+          <div id="timer" class="timer">00:00</div>
+        </div>
+
+        <div class="totals" id="totals"></div>
+
+        <div id="boardList" class="board-list"></div>
+      </section>
+    </main>
+
+    <template id="operatorRowTemplate">
+      <article class="operator-row">
+        <span class="name"></span>
+        <select class="vote-select">
+          <option value="pendiente">Pendiente</option>
+          <option value="aprueba">Aprueba</option>
+          <option value="rechazar">Rechazar</option>
+          <option value="abstencion">Abstención</option>
+        </select>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
